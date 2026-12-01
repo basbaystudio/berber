@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { SITE_DESCRIPTION, SITE_NAME, siteUrl } from "@/lib/site";
 import { RegisterServiceWorker } from "@/components/pwa/register-sw";
+import { HataDinleyici } from "@/components/hata/hata-dinleyici";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-dvh">
         {children}
         <RegisterServiceWorker />
+        <HataDinleyici />
       </body>
     </html>
   );
