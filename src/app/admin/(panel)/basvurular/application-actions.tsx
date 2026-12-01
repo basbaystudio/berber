@@ -20,6 +20,7 @@ export function ApplicationActions({
   const [pending, start] = useTransition();
   const [result, setResult] = useState<ActionState<ApprovedInfo> | null>(null);
   const [rejecting, setRejecting] = useState(false);
+  const [onayliyor, setOnayliyor] = useState(false);
   const [reason, setReason] = useState("");
 
   if (result?.status === "success" && result.data) {
@@ -58,14 +59,19 @@ export function ApplicationActions({
         </div>
       ) : (
         <div className="flex flex-wrap gap-2">
-          <Button
-            disabled={pending}
-            onClick={() => {
-              if (confirm("İşletme ve hesabı oluşturulacak, giriş bilgileri başvurana e-postayla gönderilecek. Onaylıyor musunuz?")) start(async () => setResult(await approve()));
-            }}
-          >
-            {pending ? "İşleniyor…" : "Onayla ve işletmeyi oluştur"}
-          </Button>
+          {onayliyor && !pending ? (
+            <div role="alertdialog" aria-label="Onay" className="w-full space-y-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">
+              <p>İşletme ve hesabı oluşturulacak, giriş bilgileri başvurana e-postayla gönderilecek. Onaylıyor musunuz?</p>
+              <div className="flex flex-wrap gap-2">
+                <Button onClick={() => { setOnayliyor(false); start(async () => setResult(await approve())); }}>Evet, devam et</Button>
+                <Button variant="ghost" onClick={() => setOnayliyor(false)}>Vazgeç</Button>
+              </div>
+            </div>
+          ) : (
+            <Button disabled={pending} onClick={() => setOnayliyor(true)}>
+              {pending ? "İşleniyor…" : "Onayla ve işletmeyi oluştur"}
+            </Button>
+          )}
           <Button variant="outline" disabled={pending} onClick={() => setRejecting(true)}>
             Reddet
           </Button>

@@ -123,8 +123,8 @@ test("admin işletme oluşturur, işletme ilk girişte şifresini değiştirir",
   // Admin askıya alır → işletme artık giremez
   await page.goto(`/admin/isletmeler?q=${encodeURIComponent(suffix)}`);
   await page.getByText(name).filter({ visible: true }).first().click();
-  page.once("dialog", (d) => d.accept());
   await page.getByRole("button", { name: "Askıya al" }).click();
+  await page.getByRole("button", { name: "Evet, devam et" }).click();
   await expect(page.getByText("İşletme askıya alındı")).toBeVisible();
 
   const biz2 = await browser.newContext({ ...testInfo.project.use });

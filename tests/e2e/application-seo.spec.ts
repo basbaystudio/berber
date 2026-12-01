@@ -38,8 +38,8 @@ test("başvuru: ana sayfadan form → yönetici onayı → işletme girişi", as
   const card = page.locator("li", { hasText: `Uzak Berber ${suffix}` });
   await expect(card.getByText("Ortahisar, Trabzon")).toBeVisible();
   await expect(card.getByText(/Aylık · Havale \/ EFT/)).toBeVisible();
-  page.once("dialog", (d) => d.accept());
   await card.getByRole("button", { name: "Onayla ve işletmeyi oluştur" }).click();
+  await card.getByRole("button", { name: "Evet, devam et" }).click();
   await expect(card.getByText("İşletme oluşturuldu")).toBeVisible({ timeout: 20_000 });
   const login = (await card.locator("b.font-mono").first().textContent())!.trim();
   const temp = (await card.getByTestId("temp-password").textContent())!.trim();

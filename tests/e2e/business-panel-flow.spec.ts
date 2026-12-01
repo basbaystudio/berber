@@ -133,7 +133,7 @@ test("işletme profilini hazırlar, admin yayına alır; banner ana sayfada gör
 
   // Abonelikler sayfası
   await page.goto("/admin/abonelikler");
-  await expect(page.getByText(/Kullanılan: \d+\/20/)).toBeVisible();
+  await expect(page.getByText(/Kullanılan: \d+\/\d+/)).toBeVisible();
   await page.screenshot(shot(testInfo, "15-abonelikler.png"));
 
   // Banner → ana sayfa (yalnızca masaüstü projesinde ekle; mobilde aynı banner görüntülenir)

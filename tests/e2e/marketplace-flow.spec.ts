@@ -116,8 +116,8 @@ test("misafir seçim yapar → kayıt olur → seçimler korunur → doğrular �
   await c.goto("/hesabim/favoriler");
   await expect(c.getByRole("link", { name: new RegExp(name) })).toBeVisible();
   await c.goto("/hesabim/randevular");
-  c.once("dialog", (d) => d.accept());
   await c.getByRole("button", { name: "İptal et" }).click();
+  await c.getByRole("button", { name: "Evet, devam et" }).click();
   await expect(c.getByText("Müşteri iptal etti")).toBeVisible();
   await expect(c.getByText("Yaklaşan randevunuz yok")).toBeVisible();
   await ctx.close();
